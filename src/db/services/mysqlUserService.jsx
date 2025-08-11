@@ -1,23 +1,23 @@
-import AbstractUserService from './userServiceInterface';
-
-const BASE_URL = 'http://localhost:4000/api/users';
+import AbstractUserService from "./userServiceInterface";
 
 export default class MySQLUserService extends AbstractUserService {
   async fetchAll() {
-    const response = await fetch(BASE_URL);
-    return await response.json();
+    const res = await fetch("http://localhost:3001/users");
+    return await res.json();
   }
 
   async create(user) {
-    const response = await fetch(BASE_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(user)
+    const res = await fetch("http://localhost:3001/users", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(user),
     });
-    return await response.json();
+    return await res.json();
   }
 
   async delete(userId) {
-    await fetch(`${BASE_URL}/${userId}`, { method: 'DELETE' });
+    await fetch(`http://localhost:3001/users/${userId}`, { method: "DELETE" });
+    return { success: true };
   }
 }
+//Modificar este apartado para saber en que apartado de base de datos esta trabajando
