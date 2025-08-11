@@ -1,8 +1,8 @@
-import FirebaseUserService from './firebaseUserService';
-const userService = new FirebaseUserService(); // ← Aquí cambias de backend
+//import FirebaseUserService from './firebaseUserService';
+//const userService = new FirebaseUserService(); // ← Aquí cambias de backend
 
-//import MySQLUserService from './mysqlUserService';
-//const userService = new MySQLUserService();
+import MySQLUserService from './mysqlUserService';
+const userService = new MySQLUserService();
 
 
 export default userService;
