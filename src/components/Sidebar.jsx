@@ -16,17 +16,17 @@ import DashboardIcon from "@mui/icons-material/Dashboard";
 import PeopleIcon from "@mui/icons-material/People";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
-import StoreIcon from "@mui/icons-material/Store"; // Asegúrate de importar todos los iconos que necesites
+import StoreIcon from "@mui/icons-material/Store";
 
 const drawerWidth = 220;
-const closedDrawerWidth = 60; // Ancho cuando el sidebar está colapsado
+const closedDrawerWidth = 60;
 
 const menuItems = [
   { path: "/admin", label: "Inicio", icon: <DashboardIcon /> },
   { path: "/admin/usuarios", label: "Usuarios", icon: <PeopleIcon /> },
   { path: "/admin/productos", label: "Productos", icon: <InventoryIcon /> },
   { path: "/admin/ventas", label: "Ventas", icon: <ShoppingCartIcon /> },
-  { path: "/admin/compras", label: "Compras", icon: <StoreIcon /> }, // Asegúrate de que este path coincida con tus rutas
+  { path: "/admin/compras", label: "Compras", icon: <StoreIcon /> },
 ];
 
 const Sidebar = ({ open, handleDrawerToggle }) => {
@@ -50,7 +50,7 @@ const Sidebar = ({ open, handleDrawerToggle }) => {
           boxSizing: "border-box",
           background: "#23234f",
           color: "#fff",
-          overflowX: "hidden", // Importante para ocultar el scroll horizontal al colapsar
+          overflowX: "hidden", // <-- evita scroll horizontal
           transition: (theme) =>
             theme.transitions.create("width", {
               easing: theme.transitions.easing.sharp,
@@ -63,7 +63,7 @@ const Sidebar = ({ open, handleDrawerToggle }) => {
         sx={{
           display: "flex",
           alignItems: "center",
-          justifyContent: open ? "flex-end" : "center", // Centra el botón cuando está colapsado
+          justifyContent: open ? "flex-end" : "center",
           px: [1],
         }}
       >
@@ -71,7 +71,8 @@ const Sidebar = ({ open, handleDrawerToggle }) => {
           {open ? <ChevronLeftIcon /> : <ChevronRightIcon />}
         </IconButton>
       </Toolbar>
-      <Box sx={{ overflow: "auto" }}>
+      <Box sx={{ overflowY: "auto", overflowX: "hidden" }}>
+        {/* Solo scroll vertical si es necesario, nunca horizontal */}
         <List>
           {menuItems.map((item) => (
             <ListItem
@@ -83,7 +84,7 @@ const Sidebar = ({ open, handleDrawerToggle }) => {
               sx={{
                 mb: 1,
                 borderRadius: 2,
-                justifyContent: open ? "initial" : "center", // Centra el ícono cuando está colapsado
+                justifyContent: open ? "initial" : "center",
                 px: 2.5,
                 "&.Mui-selected": {
                   background:
@@ -93,12 +94,15 @@ const Sidebar = ({ open, handleDrawerToggle }) => {
                 },
                 color: "#fff",
                 transition: "background 0.3s",
+                minWidth: 0,
+                maxWidth: "100%",
+                overflow: "hidden",
               }}
             >
               <ListItemIcon
                 sx={{
                   minWidth: 0,
-                  mr: open ? 3 : "auto", // Espacio a la derecha cuando expandido, automático cuando colapsado
+                  mr: open ? 3 : "auto",
                   justifyContent: "center",
                   color: "#fff",
                 }}
@@ -107,7 +111,7 @@ const Sidebar = ({ open, handleDrawerToggle }) => {
               </ListItemIcon>
               <ListItemText
                 primary={item.label}
-                sx={{ opacity: open ? 1 : 0 }} // Oculta el texto al colapsar
+                sx={{ opacity: open ? 1 : 0 }}
               />
             </ListItem>
           ))}

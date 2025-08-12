@@ -1,53 +1,103 @@
 import React from "react";
-import { Box, Typography, Button, Avatar } from "@mui/material";
+import { Box, Typography, Button, Stack } from "@mui/material";
 
 const Footer = () => (
   <Box
     component="footer"
     sx={{
-      background: "#1e3c72",
+      width: "100%",
+      background: "linear-gradient(90deg, #1e3c72 60%, #2a5298 100%)",
       color: "#fff",
-      py: 1,
-      px: 0,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
+      py: { xs: 2, sm: 2 },
+      px: { xs: 1, sm: 4 },
+      boxShadow: "0 -2px 8px rgba(30,60,114,0.15)",
+      position: "relative",
+      left: 0,
+      bottom: 0,
       mt: "auto",
-      boxShadow: "0 -2px 8px rgba(30,60,114,0.15)"
+      overflow: "hidden",
     }}
   >
-    {/* Imagen de marca */}
-    <Box sx={{ display: "flex", alignItems: "center", minWidth: 120 }}>
-      <Avatar
-        src="/imagen1.jpg"
-        alt="Logo"
-        sx={{ width: 40, height: 40, mr: 2 }}
-      />
-    </Box>
-    {/* Texto centrado */}
-    <Box sx={{ flex: 1, textAlign: "center" }}>
-      <Typography variant="body2" sx={{ fontWeight: 500, letterSpacing: 1 }}>
-        &copy; {new Date().getFullYear()} Panel Admin @Todos los derechos reservados
+    <Stack
+      direction={{ xs: "column", sm: "row" }}
+      spacing={2}
+      alignItems="center"
+      justifyContent="space-between"
+      sx={{
+        width: "100%",
+        flexWrap: "wrap",
+      }}
+    >
+      <Typography
+        variant="body2"
+        sx={{
+          fontWeight: 500,
+          letterSpacing: 1,
+          textAlign: { xs: "center", sm: "left" },
+          flex: 1,
+          mb: { xs: 1, sm: 0 },
+          minWidth: 0,
+        }}
+      >
+        &copy; {new Date().getFullYear()} Panel Admin. Todos los derechos reservados.
       </Typography>
-    </Box>
-    {/* Botones de acción o enlaces */}
-    <Box sx={{ minWidth: 180, textAlign: "right" }}>
-      <Button
-        color="inherit"
-        sx={{ mr: 1, bgcolor: "#2a5298", color: "#fff", borderRadius: 2, px: 2, fontWeight: 500 }}
-        href="https://chaskydev.com/servicios"
-        target="_blank"
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{
+          flexWrap: "wrap",
+          justifyContent: { xs: "center", sm: "flex-end" },
+          width: { xs: "100%", sm: "auto" },
+          minWidth: 0,
+        }}
       >
-        Sitio Web
-      </Button>
-      <Button
-        color="inherit"
-        sx={{ bgcolor: "#2a5298", color: "#fff", borderRadius: 2, px: 2, fontWeight: 500 }}
-        href="mailto:soporte@tumarca.com"
-      >
-        Soporte
-      </Button>
-    </Box>
+        <Button
+          color="inherit"
+          sx={{
+            bgcolor: "#2a5298",
+            color: "#fff",
+            borderRadius: 2,
+            px: 2,
+            fontWeight: 500,
+            fontSize: { xs: "0.8rem", sm: "1rem" },
+            textTransform: "none",
+            boxShadow: 1,
+            "&:hover": { bgcolor: "#1e3c72" },
+            width: { xs: "100%", sm: "auto" },
+            minWidth: 0,
+            maxWidth: "100%",
+            overflow: "hidden",
+            whiteSpace: "nowrap",
+          }}
+          href="https://chaskydev.com/servicios"
+          target="_blank"
+        >
+          Sitio Web
+        </Button>
+        <Button
+          color="inherit"
+          sx={{
+            bgcolor: "#2a5298",
+            color: "#fff",
+            borderRadius: 2,
+            px: 2,
+            fontWeight: 500,
+            fontSize: { xs: "0.8rem", sm: "1rem" },
+            textTransform: "none",
+            boxShadow: 1,
+            "&:hover": { bgcolor: "#1e3c72" },
+            width: { xs: "100%", sm: "auto" },
+            minWidth: 0,
+            maxWidth: "100%",
+            overflow: "hidden",
+            whiteSpace: "nowrap",
+          }}
+          href="mailto:soporte@tumarca.com"
+        >
+          Soporte
+        </Button>
+      </Stack>
+    </Stack>
   </Box>
 );
 

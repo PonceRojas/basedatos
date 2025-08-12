@@ -74,7 +74,7 @@ const Usuarios = () => {
   };
 
   return (
-    <Paper elevation={3} sx={{ p: 4, m: 2, borderRadius: '12px' }}>
+    <Paper elevation={3} sx={{ p: 4, m: 2, mt: { xs: 2, sm: 2 }, borderRadius: '12px' }}>
       <Grid container spacing={3} alignItems="center" mb={3}>
         <Grid item xs={12} md={6}>
           <Typography variant="h4" component="h1" gutterBottom sx={{ fontWeight: 'bold', color: 'primary.main' }}>

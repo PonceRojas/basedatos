@@ -8,9 +8,10 @@ const Navbar = ({ onMenuClick, sidebarOpen, drawerWidth, closedDrawerWidth }) =>
     sx={{
       background: "linear-gradient(90deg, #1e3c72 60%, #2a5298 100%)",
       boxShadow: 3,
-      // Estilos que ajustan el ancho y el margen izquierdo del Navbar
-      ml: sidebarOpen ? `${drawerWidth}px` : `${closedDrawerWidth}px`,
-      width: `calc(100% - ${sidebarOpen ? drawerWidth : closedDrawerWidth}px)`,
+      left: 0,
+      top: 0,
+      width: "100%",
+      ml: 0,
       transition: (theme) =>
         theme.transitions.create(["width", "margin"], {
           easing: theme.transitions.easing.sharp,
@@ -18,24 +19,42 @@ const Navbar = ({ onMenuClick, sidebarOpen, drawerWidth, closedDrawerWidth }) =>
         }),
     }}
   >
-    <Toolbar>
-      {/* Botón de menú para sidebar desplegable (se muestra solo en pantallas pequeñas) */}
+    <Toolbar
+      sx={{
+        minHeight: { xs: 56, sm: 64 },
+        px: { xs: 1, sm: 3 },
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        width: "100%",
+      }}
+    >
+      {/* Botón de menú para sidebar desplegable (solo en móviles) */}
       <IconButton
         edge="start"
         color="inherit"
         aria-label="menu"
         onClick={onMenuClick}
-        sx={{ mr: 2, display: { sm: "none" } }}
+        sx={{ mr: 2, display: { xs: "block", sm: "none" } }}
       >
         <MenuIcon />
       </IconButton>
       {/* Logo de marca */}
       <Avatar src="/imagen1.jpg" alt="Logo" sx={{ mr: 2 }} />
       {/* Nombre de la marca */}
-      <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 700, letterSpacing: 2 }}>
+      <Typography
+        variant="h6"
+        component="div"
+        sx={{
+          flexGrow: 1,
+          fontWeight: 700,
+          letterSpacing: 2,
+          textAlign: { xs: "center", sm: "left" },
+        }}
+      >
         Panel Admin
       </Typography>
-      {/* Información del usuario (ejemplo) */}
+      {/* Información del usuario */}
       <Box sx={{ display: "flex", alignItems: "center" }}>
         <Avatar src="/usuario.jpg" alt="Usuario" sx={{ width: 32, height: 32 }} />
         <Typography variant="body2" sx={{ ml: 1 }}>
